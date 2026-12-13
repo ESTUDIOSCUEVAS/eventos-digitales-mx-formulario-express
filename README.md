@@ -1,10 +1,10 @@
-# Eventos Digitales MX · Studio v2.1 — todos los archivos en la raíz
+# Eventos Digitales MX · Studio v2.2 — todos los archivos en la raíz
 
 Sitio mobile-first con identidad morada, fotografías de las referencias aprobadas, formulario de siete pasos, expediente PDF, archivos originales, panel de producción y página de muestra/venta premium. Sin dependencias de front-end externas.
 
 ## 1. Prueba con datos ficticios
 
-Extrae el ZIP. Sirve la raíz con `python -m http.server 8080` (o publica en GitHub Pages). Abre `http://localhost:8080/` y completa o salta los pasos. Solo WhatsApp es obligatorio. Puedes subir hasta 12 imágenes, 8 MB por archivo y 40 MB en total; se conservan sin modificar. El PDF incorpora miniaturas si el navegador puede decodificar las imágenes (HEIC puede no visualizarse; el original se conserva). La pantalla de confirmación genera un folio. Abre `admin.html` **en el mismo navegador y origen**. El panel local usa IndexedDB, no requiere clave y no comparte datos con otros dispositivos. Es una demostración, no debe usarse con datos reales.
+Para probar exclusivamente en modo local, cambia temporalmente `remote:true` a `remote:false` en `config.js`. La versión distribuida tiene el modo remoto activo. Extrae el ZIP. Sirve la raíz con `python -m http.server 8080` (o publica en GitHub Pages). Abre `http://localhost:8080/` y completa o salta los pasos. Solo WhatsApp es obligatorio. Puedes subir hasta 12 imágenes, 8 MB por archivo y 40 MB en total; se conservan sin modificar. El PDF incorpora miniaturas si el navegador puede decodificar las imágenes (HEIC puede no visualizarse; el original se conserva). La pantalla de confirmación genera un folio. Abre `admin.html` **en el mismo navegador y origen**. El panel local usa IndexedDB, no requiere clave y no comparte datos con otros dispositivos. Es una demostración, no debe usarse con datos reales.
 
 ## 2. GitHub + Cloudflare Pages (para recibir solicitudes reales)
 
@@ -12,7 +12,7 @@ Extrae el ZIP. Sirve la raíz con `python -m http.server 8080` (o publica en Git
 2. En Cloudflare Pages, conecta el repositorio. Selecciona Pages (integración Git), Framework: ninguno, build command vacío, root directory vacío, output directory `.`. El sitio estático también funciona en GitHub Pages, pero GitHub Pages **no ejecuta** el Worker de servidor; la recepción central necesita Cloudflare Pages.
 3. Crea un bucket privado de R2 (por ejemplo `eventos-expedientes`). En el proyecto Pages agrega el binding de R2 con nombre EXACTO `EXPEDIENTES`. Configura los ambientes de producción y preview por separado. No actives acceso público ni URL pública del bucket.
 4. Añade una variable secreta `ADMIN_TOKEN` con una clave aleatoria larga (32 caracteres o más). Solo se configura en Cloudflare, nunca en GitHub. En `admin.html` se usará esa clave.
-5. Edita `config.js`: `remote: true`, `whatsapp: '52...'` con número comercial real en formato internacional, `privacyEmail` con correo real y `delivery` con el plazo que puedas cumplir. Haz commit y despliega. `price: 300` es el precio de entrada.
+5. El ZIP ya incluye `remote:true` en `config.js`. Completa `whatsapp: '52...'` con número comercial real en formato internacional, `privacyEmail` con correo real y `delivery` con el plazo que puedas cumplir. Haz commit y despliega. `price: 300` es el precio de entrada.
 6. Antes de publicar a clientes, completa `privacidad.html` con un aviso de privacidad validado para tu operación (responsable, domicilio, finalidades, conservación, derechos y contacto), condiciones comerciales y permisos para fotografías, especialmente de menores. Configura rate limiting/WAF para `/api/requests` y protección contra bots (por ejemplo Turnstile validado en el servidor); el código no incorpora Turnstile. Protege `/admin.html` con Cloudflare Access si es viable; el API exige `ADMIN_TOKEN` para leer, modificar y descargar expedientes. Establece políticas de retención y copias de seguridad. Los datos no caducan automáticamente; puedes borrarlos desde el panel. R2 y Cloudflare pueden generar costos. Prueba con datos ficticios desde dos dispositivos antes del lanzamiento.
 
 ## 3. Operación
